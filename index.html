@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Send files from a screen to an Android camera with BlinkPort. Animated optical codes, local processing, and no file upload.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>BlinkPort · A little light. A whole file.</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/qrcode.js"></script>
+  <script defer src="protocol.js"></script>
+  <script defer src="protocol-v2.js"></script>
+  <script defer src="color-qr.js"></script>
+  <script defer src="transfer-state.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#transfer">Skip to transfer</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="BlinkPort home"><img src="assets/mark.svg" width="34" height="34" alt="">BlinkPort<span class="version">0.9</span></a>
+      <nav aria-label="Main navigation"><a href="./" aria-current="page">Send</a><a href="about.html">About</a><a href="story.html">Our story</a><a href="privacy.html">Privacy</a></nav>
+      <a class="button header-download" href="https://soft2u.ro/qr/blinkport-0.9.apk" download>Download preview APK</a>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div><p class="eyebrow"><span class="light-line" aria-hidden="true"></span>SCREEN-TO-CAMERA FILE TRANSFER</p><h1 id="headline">A little light.<br><span>A whole file.</span></h1><p class="lead">Turn your screen into a file sender. Open BlinkPort on Android, point the camera, and let the codes do the rest.</p></div>
+        <div class="hero-aside"><span class="local-badge">Processed on your device</span><p>No cable. No account.<br>No file upload.</p><a href="about.html#how-it-works">See how it works</a></div>
+      </section>
+      <div class="setup-strip"><span class="setup-icon" aria-hidden="true">▯</span><p><strong>Have your receiver ready.</strong> Install <a href="https://soft2u.ro/qr/blinkport-0.9.apk" download>BlinkPort 0.9 preview for Android</a>, then tap <strong>Receive</strong>.</p><span class="small">Android 8+ · Preview release</span></div>
+      <p id="environment-warning" class="notice error-notice" role="alert" hidden></p>
+      <section class="workspace" id="transfer" aria-label="Send a file">
+        <div class="control-column">
+          <section class="panel source-panel" aria-labelledby="source-heading">
+            <div class="section-heading"><h2 id="source-heading">What are we sending?</h2><span class="small">Up to 16 MiB</span></div>
+            <label class="file-drop" for="file"><span class="file-icon" aria-hidden="true">＋</span><strong>Choose a file</strong><span>Images, documents, or any other file</span><input id="file" type="file" aria-label="Choose a file to send"></label>
+            <button class="button sample-button" id="try-sample" type="button"><span aria-hidden="true">✦</span> Try a sample transfer</button>
+            <p class="small sample-note">A short demo message. Nothing from your device.</p>
+            <details class="text-compose"><summary>Or write a message</summary><label for="text">Your message</label><textarea id="text" rows="4" placeholder="A note, a link, a few words…" maxlength="200000"></textarea><button id="prepare-text" class="button secondary" type="button">Prepare message</button></details>
+          </section>
+          <section class="panel settings-panel" aria-labelledby="settings-heading">
+            <div class="section-heading"><h2 id="settings-heading">Transfer settings</h2><span class="small">Start with Robust</span></div>
+            <p id="config-summary" class="config-summary">4 colors · Robust · 4 fps</p>
+            <label class="range-label" for="fps">Display speed <output id="fps-value" for="fps">4 frames / second</output></label>
+            <input id="fps" type="range" min="1" max="12" step="1" value="4">
+            <div class="range-endpoints small"><span>Steadier · 1 fps</span><span>Faster · 12 fps</span></div>
+            <details id="advanced-settings" class="advanced"><summary>Mode &amp; density</summary>
+              <label for="mode">Optical mode</label><div class="select-wrap"><select id="mode"><option value="color4" selected>4 colors · recommended</option><option value="color8">8 colors · experimental</option><option value="mono">Black &amp; white · resilient</option><option value="legacy">Legacy QR Send 0.1</option></select></div>
+              <label for="density">Data per layer</label><div class="select-wrap"><select id="density"><option value="256" selected>Robust · 256 bytes</option><option value="512">Balanced · 512 bytes</option><option value="1024">Dense · 1,024 bytes</option></select></div>
+              <p class="small">Changes rebuild the current file and pause transmission. Choose <strong>New transfer</strong> on the receiver before restarting. Speed changes take effect immediately.</p>
+            </details>
+          </section>
+          <p class="local-note"><span aria-hidden="true">◇</span>Your file stays in this browser. <a href="privacy.html">Privacy details</a></p>
+        </div>
+        <section class="panel transmission" aria-label="Optical sender">
+          <div class="sender-heading"><span class="eyebrow">OPTICAL SENDER</span><span id="sender-state" class="state-label">Ready when you are</span></div>
+          <div id="empty" class="empty-state"><div class="beam-art" aria-hidden="true"><span class="beam-corner top-left"></span><span class="beam-corner top-right"></span><img src="assets/mark.svg" width="84" height="84" alt=""><span class="beam-corner bottom-left"></span><span class="beam-corner bottom-right"></span></div><h2 id="empty-title">Your file takes the spotlight.</h2><p id="empty-description">Choose a file or try the sample.<br>Your transfer code will appear here.</p><span class="empty-tag">Screen → light → camera</span></div>
+          <div id="ready" hidden>
+            <div class="file-heading"><h2 id="file-name"></h2><p id="file-detail" class="small"></p></div>
+            <div class="qr-stage"><canvas id="qr" width="640" height="640" role="img" aria-label="Current optical transfer code"></canvas></div>
+            <div class="frame-row"><p id="frame-status">Frame 1</p><span class="small">Repeats until you pause</span></div>
+            <p id="optical-note" class="optical-note small" role="status"></p>
+            <div class="actions"><button id="toggle" class="button" type="button" disabled>Start transfer</button><button id="fullscreen" class="button secondary" type="button" aria-pressed="false">Full screen</button></div>
+            <p id="play-status" class="play-status small" role="status">Ready. Start when your receiver is in position.</p>
+            <p class="completion-note small">Keep the entire code and the color bands in view. Pause after your receiver confirms the file. This sender cannot see reception progress.</p>
+          </div>
+          <p id="session-notice" class="notice session-notice" role="status" hidden></p>
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+      <section class="below-transfer" aria-label="Using BlinkPort"><div><p class="eyebrow">A DIFFERENT WAY TO CONNECT</p><h2>Just a screen and a camera.</h2></div><p>Animated codes carry your data across the gap. Missing pieces can be recovered as the sequence repeats. Start with a small file, keep both devices steady, and use full screen for a clearer view.</p><a href="story.html">The story behind BlinkPort</a></section>
+    </main>
+    <footer class="site-footer"><div class="footer-brand">BlinkPort <span>Built by Vasile Nechifor.</span></div><nav aria-label="Footer navigation"><a href="about.html">About</a><a href="story.html">Story</a><a href="privacy.html">Privacy</a><a href="https://github.com/soft2u/blinkport-web">Web source</a></nav><p>Load this page first. The loaded sender can then work without internet. Optical transfers are not encrypted.</p></footer>
+  </div>
+</body>
+</html>
